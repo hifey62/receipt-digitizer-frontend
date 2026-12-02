@@ -10,8 +10,11 @@ const RegisterForm = () => {
             password :""
         })
 
+        console.log(user)
+
        async function handleSubmit(e : React.SubmitEvent<HTMLFormElement>){
             e.preventDefault()
+            console.log(user)
             try{
                 const response = await fetch("http://localhost:3000/api/register",{
                                 method :"POST",
@@ -57,7 +60,7 @@ const RegisterForm = () => {
             <div>
                 <label htmlFor="">
                     password: 
-                    <input className="border-2 rounded-2xl" type="password" name="passowrd" value={user?.password} onChange={handleChange}/>
+                    <input className="border-2 rounded-2xl" type="password" name="password" value={user?.password} onChange={handleChange}/>
                 </label>
                 
             </div>
